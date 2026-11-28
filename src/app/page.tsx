@@ -145,7 +145,7 @@ export default function HomePage() {
               with a consumer range spanning skincare, sun care and hair care.
             </p>
             <div className={styles.heroCTA}>
-              <Link href="/products" className="btn-primary">
+              <Link href="/product-catalogue" className="btn-primary">
                 Explore our products
               </Link>
               <Link href="/about" className="btn-ghost">

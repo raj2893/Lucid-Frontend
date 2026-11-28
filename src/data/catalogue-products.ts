@@ -24,7 +24,6 @@ export const catalogueProducts: CatalogueProduct[] = [
   {
     slug: 'vonoluc-20',
     name: 'VONOLUC-20',
-    highlighted: true,
     form: 'tablets',
     composition: ['Vonoprazan Tablets 20 mg (P-CAB)'],
     packs: [{ size: '10 x 10 Tabs.', mrp: 280, mrpUnit: 'Strip' }],
@@ -2335,7 +2334,6 @@ export const catalogueProducts: CatalogueProduct[] = [
   {
     slug: 'itrogen-sb-130',
     name: 'ITROGEN SB 130',
-    highlighted: true,
     form: 'capsules',
     description: 'Supra Bioavailable Formulation',
     compositionBasis: 'Each hard gelatin capsule contains',
@@ -2348,7 +2346,6 @@ export const catalogueProducts: CatalogueProduct[] = [
   {
     slug: 'breathlite',
     name: 'BREATHLITE',
-    highlighted: true,
     form: 'capsules',
     description: 'Softgel Capsules — for relief from nasal congestion',
     composition: ['Camphor 66, Chlorothymol, Eucalyptol, Menthol & Terpineol'],
@@ -2995,7 +2992,6 @@ export const catalogueProducts: CatalogueProduct[] = [
   {
     slug: 'mecobit-aq-2500-pfs',
     name: 'MECOBIT AQ 2500 PFS',
-    highlighted: true,
     form: 'injections',
     description: 'Glass Prefilled Syringe (PFS)',
     composition: ['Methylcobalamin Injection 2500 mcg'],
