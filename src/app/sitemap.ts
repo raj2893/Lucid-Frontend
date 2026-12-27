@@ -7,6 +7,7 @@ const BASE = 'https://www.lucidllp.com';
 const corePages = [
   '',
   '/products',
+  '/kojicid',
   '/about',
   '/vision',
   '/strengths',

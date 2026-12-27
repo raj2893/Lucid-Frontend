@@ -10,6 +10,7 @@ const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/product-catalogue', label: 'Medicines' },
   { href: '/products', label: 'Skincare' },
+  { href: '/kojicid', label: 'Kojicid' },
   { href: '/about', label: 'About' },
   { href: '/quality', label: 'Quality' },
   { href: '/strengths', label: 'Capabilities' },

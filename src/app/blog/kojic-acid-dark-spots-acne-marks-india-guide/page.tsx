@@ -467,6 +467,14 @@ export default function KojicAcidBlogPage() {
         {/* ───── KOJICID RANGE ───── */}
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>The Kojicid Range: What Is Inside</h2>
+          <p>
+            The gel and face wash below are part of the full{' '}
+            <Link href="/kojicid" className={styles.inlineLink}>
+              Kojicid kojic acid range
+            </Link>
+            , which also has a kojic acid soap for the body and a face serum with hyaluronic
+            acid and vitamin C.
+          </p>
 
           <h3 className={styles.subTitle}>Kojicid Gel — the leave-on treatment</h3>
           <p>
