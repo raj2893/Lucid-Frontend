@@ -1,16 +1,42 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './Navbar.module.css';
 import Image from 'next/image';
 
-const navLinks = [
+type NavLink = { href: string; label: string };
+
+// Add a new product group here and it appears in both menus.
+const productGroups = [
+  {
+    href: '/kojicid',
+    label: 'Kojicid',
+    note: 'Kojic acid skincare',
+    image: '/images/kojicid/kojicid-facewash-tube.webp',
+    width: 702,
+    height: 1859,
+    tint: 'kojicid',
+  },
+  {
+    href: '/hairoshine',
+    label: 'HairOShine',
+    note: 'Shampoo, hair oils and tablets',
+    image: '/images/hairoshine/hairoshine-shampoo.webp',
+    width: 879,
+    height: 1628,
+    tint: 'hairoshine',
+  },
+];
+
+const linksBefore: NavLink[] = [
   { href: '/', label: 'Home' },
   { href: '/product-catalogue', label: 'Medicines' },
   { href: '/products', label: 'Skincare' },
-  { href: '/kojicid', label: 'Kojicid' },
+];
+
+const linksAfter: NavLink[] = [
   { href: '/about', label: 'About' },
   { href: '/quality', label: 'Quality' },
   { href: '/strengths', label: 'Capabilities' },
@@ -21,7 +47,10 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [groupsOpen, setGroupsOpen] = useState(false);
+  const groupsRef = useRef<HTMLLIElement>(null);
   const pathname = usePathname();
+  const inGroup = productGroups.some(g => pathname === g.href);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24);
@@ -31,7 +60,50 @@ export default function Navbar() {
 
   useEffect(() => {
     setMenuOpen(false);
+    setGroupsOpen(false);
   }, [pathname]);
+
+  // Close the Product Groups panel on Escape or a click elsewhere.
+  useEffect(() => {
+    if (!groupsOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setGroupsOpen(false);
+        groupsRef.current?.querySelector('button')?.focus();
+      }
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!groupsRef.current?.contains(e.target as Node)) setGroupsOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onDown);
+    };
+  }, [groupsOpen]);
+
+  const desktopLink = (link: NavLink) => (
+    <li key={link.href}>
+      <Link
+        href={link.href}
+        className={`${styles.navLink} ${pathname === link.href ? styles.active : ''}`}
+      >
+        {link.label}
+      </Link>
+    </li>
+  );
+
+  const mobileLink = (link: NavLink) => (
+    <li key={link.href}>
+      <Link
+        href={link.href}
+        className={`${styles.mobileLink} ${pathname === link.href ? styles.mobileActive : ''}`}
+      >
+        {link.label}
+      </Link>
+    </li>
+  );
 
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`} role="banner">
@@ -48,16 +120,48 @@ export default function Navbar() {
         {/* Desktop Nav */}
         <nav className={styles.nav} aria-label="Main navigation">
           <ul className={styles.navList}>
-            {navLinks.map(link => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className={`${styles.navLink} ${pathname === link.href ? styles.active : ''}`}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {linksBefore.map(desktopLink)}
+            <li
+              ref={groupsRef}
+              className={styles.groups}
+              onPointerEnter={e => e.pointerType === 'mouse' && setGroupsOpen(true)}
+              onPointerLeave={e => e.pointerType === 'mouse' && setGroupsOpen(false)}
+            >
+              <button
+                type="button"
+                className={`${styles.navLink} ${styles.groupsButton} ${inGroup ? styles.active : ''}`}
+                aria-expanded={groupsOpen}
+                aria-controls="product-groups"
+                onClick={e => {
+                  // A mouse has already opened the panel by hovering.
+                  if ((e.nativeEvent as PointerEvent).pointerType === 'mouse') setGroupsOpen(true);
+                  else setGroupsOpen(v => !v);
+                }}
+              >
+                Product Groups
+              </button>
+              <div
+                id="product-groups"
+                className={`${styles.panel} ${groupsOpen ? styles.panelOpen : ''}`}
+              >
+                {productGroups.map(g => (
+                  <Link
+                    key={g.href}
+                    href={g.href}
+                    className={styles.groupCard}
+                    data-tint={g.tint}
+                    onClick={() => setGroupsOpen(false)}
+                  >
+                    <Image src={g.image} alt="" width={g.width} height={g.height} sizes="90px" />
+                    <span>
+                      <strong>{g.label}</strong>
+                      {g.note}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </li>
+            {linksAfter.map(desktopLink)}
           </ul>
         </nav>
 
@@ -90,16 +194,12 @@ export default function Navbar() {
       >
         <nav aria-label="Mobile navigation">
           <ul className={styles.mobileList}>
-            {navLinks.map(link => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className={`${styles.mobileLink} ${pathname === link.href ? styles.mobileActive : ''}`}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {linksBefore.map(mobileLink)}
+            <li>
+              <span className={styles.mobileGroupTitle}>Product Groups</span>
+              <ul className={styles.mobileGroup}>{productGroups.map(mobileLink)}</ul>
+            </li>
+            {linksAfter.map(mobileLink)}
           </ul>
         </nav>
       </div>

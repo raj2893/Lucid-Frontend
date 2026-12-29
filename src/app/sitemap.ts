@@ -8,6 +8,7 @@ const corePages = [
   '',
   '/products',
   '/kojicid',
+  '/hairoshine',
   '/about',
   '/vision',
   '/strengths',
