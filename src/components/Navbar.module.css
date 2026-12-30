@@ -149,7 +149,7 @@
   top: 100%;
   left: 50%;
   display: grid;
-  grid-template-columns: 250px 250px;
+  grid-template-columns: repeat(3, 236px);
   gap: 10px;
   padding: 12px;
   margin-top: 0;
@@ -183,6 +183,7 @@
 
 .groupCard[data-tint='kojicid'] { background: radial-gradient(circle at 20% 50%, #a31a9c, #35084a 75%); }
 .groupCard[data-tint='hairoshine'] { background: radial-gradient(circle at 20% 50%, #d01e63, #2b0719 75%); }
+.groupCard[data-tint='facewash'] { background: radial-gradient(circle at 20% 50%, #ff9d1c, #a02c0c 75%); }
 
 .groupCard img {
   height: 168px;

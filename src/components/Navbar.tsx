@@ -28,6 +28,15 @@ const productGroups = [
     height: 1628,
     tint: 'hairoshine',
   },
+  {
+    href: '/face-wash',
+    label: 'Face Wash',
+    note: 'Vitamin C, charcoal and kojic acid',
+    image: '/images/face-wash/fresh-o-lite-vitamin-c-face-wash.webp',
+    width: 713,
+    height: 1935,
+    tint: 'facewash',
+  },
 ];
 
 const linksBefore: NavLink[] = [
